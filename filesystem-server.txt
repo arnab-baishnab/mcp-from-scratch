@@ -1,0 +1,120 @@
+
+
+# add filesystem server
+
+claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
+
+The command, broken into chunks
+filesystem: This is the name you're giving to this server.
+--: separator between two commands
+npx: A Node.js tool that download and executes the package's binary
+-y: flag "yes, install without asking."
+@modelcontextprotocol/server-filesystem: Official MCP filesystem server maintained by anthropic.
+/Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground: This is an argument to the filesystem server itself —
+it tells the server which directory to expose. The filesystem MCP server is designed to be sandboxed: it can only see paths
+we explicitly allow. Without this argument, it wouldn't know what to expose.
+
+⏺ Bash(claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground)
+  ⎿  Added stdio MCP server filesystem with command: npx -y @modelcontextprotocol/server-filesystem /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground to local config
+     File modified: /Users/arnabbaishnabnipun/.claude.json [project: /Users/arnabbaishnabnipun]
+
+⏺ Added. Restart Claude Code (or run /mcp) to pick up the new server, then it'll be available scoped to /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground.
+
+✻ Sautéed for 10s
+
+arnabbaishnabnipun@Arnabs-MacBook-Air ~> cat ~/.claude.json | grep -A 5 filesystem
+        "filesystem": {
+          "type": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-filesystem",
+            "/Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground"
+          ],
+          "env": {}
+        }
+      },
+arnabbaishnabnipun@Arnabs-MacBook-Air ~>
+
+claude mcp add --scope user filesystem -- npx -y @modelcontextprotocol/server-filesystem /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Manage MCP servers
+  6 servers
+
+    User MCPs (/Users/arnabbaishnabnipun/.claude.json)
+  ❯ filesystem · ✔ connected · 14 tools
+
+    claude.ai
+    claude.ai Gmail · ✔ connected · 12 tools
+    claude.ai Google Calendar · ✔ connected · 8 tools
+    claude.ai Google Drive · ✔ connected · 8 tools
+    claude.ai Spotify · ✔ connected · 7 tools
+
+    Built-in MCPs (always available)
+    computer-use · ◯ disabled
+
+
+❯ list the files in /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Two files in /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground:
+
+  - another.md (17 bytes)
+  - test.md (17 bytes)
+
+❯ /mcp
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Tools for filesystem
+  14 tools
+
+  ↑ 4.  read_multiple_files  read-only
+    5.  write_file           destructive
+    6.  edit_file            destructive
+    7.  create_directory
+  ❯ 8.  list_directory       read-only
+
+✻ Churned for 5s
+
+❯ Create a new file called day1-mcp-success.md in mcp-playground with content: "Arnab Baishnab Nipun is a great person and a great programmer!"
+
+⏺ Write(~/desktop/practice-makes-perfect/mcp-playground/day1-mcp-success.md)
+  ⎿  Wrote 1 lines to ../../../desktop/practice-makes-perfect/mcp-playground/day1-mcp-success.md
+      1 Arnab Baishnab Nipun is a great person and a great programmer!
+
+⏺ Created day1-mcp-success.md in mcp-playground with the requested content.
+
+In another terminal verification of file creation:
+arnabbaishnabnipun@Arnabs-MacBook-Air ~/d/p/mcp-playground> ls -a
+./  ../  another.md  day1-mcp-success.md  test.md
+arnabbaishnabnipun@Arnabs-MacBook-Air ~/d/p/mcp-playground> cat day1-mcp-success.md
+Arnab Baishnab Nipun is a great person and a great programmer!⏎
+arnabbaishnabnipun@Arnabs-MacBook-Air ~/d/p/mcp-playground>
+
+
+❯ delete the file named another in /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
+
+⏺ Bash(rm /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground/another.md && ls /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playgro…)
+  ⎿  Waiting…
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+
+   rm /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground/another.md && ls /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
+   Delete another.md and list remaining files
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to mcp-playground/ from this project
+   3. No
+
+ Bash(rm /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground/another.md && ls /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playgro…)
+  ⎿  day1-mcp-success.md
+     test.md
+
+⏺ Deleted another.md. Remaining files: day1-mcp-success.md, test.md.
+
+✻ Cogitated for 6s
