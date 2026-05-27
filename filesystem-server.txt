@@ -36,6 +36,11 @@ arnabbaishnabnipun@Arnabs-MacBook-Air ~> cat ~/.claude.json | grep -A 5 filesyst
       },
 arnabbaishnabnipun@Arnabs-MacBook-Air ~>
 
+# earlier command didn't work because I forgot to add --scope user, which is required to make it available across all projects. By default, it's only available in the current directory, which can be confusing for new users.
+
+- `--scope user` — make it available across all projects (default is
+  local-to-current-dir, which trips up new users)
+
 claude mcp add --scope user filesystem -- npx -y @modelcontextprotocol/server-filesystem /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/mcp-playground
 
 
