@@ -1,0 +1,174 @@
+
+// build the MCP server binary
+arnabbaishnabnipun@Arnabs-MacBook-Air ~/D/p/kubectl-mcp (master)> go build -o kubectl-mcp .
+
+❯ claude mcp add --scope user kubectl-mcp -- /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/kubectl-mcp/kubectl-mcp
+
+⏺ Bash(claude mcp add --scope user kubectl-mcp -- /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/kubectl-mcp/kubectl-mcp)
+  ⎿  Added stdio MCP server kubectl-mcp with command: /Users/arnabbaishnabnipun/desktop/practice-makes-perfect/kubectl-mcp/kubectl-mcp  to user config
+     File modified: /Users/arnabbaishnabnipun/.claude.json
+
+⏺ Added kubectl-mcp at user scope. Want me to verify it connects with claude mcp list?
+
+✻ Sautéed for 6s
+
+※ recap: You're setting up MCP servers in Claude Code; you just added the kubectl-mcp server at user scope. Next, run claude mcp list to confirm it connects. (disable recaps in /config)
+
+❯ claude mcp list
+
+⏺ Bash(claude mcp list)
+  ⎿  Checking MCP server health…
+
+     claude.ai Gmail: https://gmailmcp.googleapis.com/mcp/v1 - ✓ Connected
+     … +5 lines (ctrl+o to expand)
+
+⏺ kubectl-mcp is now connected ✓
+
+  All 6 servers are healthy:
+
+  ┌───────────────────────────┬─────────────┐
+  │          Server           │   Status    │
+  ├───────────────────────────┼─────────────┤
+  │ claude.ai Gmail           │ ✓ Connected │
+  ├───────────────────────────┼─────────────┤
+  │ claude.ai Google Calendar │ ✓ Connected │
+  ├───────────────────────────┼─────────────┤
+  │ claude.ai Spotify         │ ✓ Connected │
+  ├───────────────────────────┼─────────────┤
+  │ claude.ai Google Drive    │ ✓ Connected │
+  ├───────────────────────────┼─────────────┤
+  │ filesystem                │ ✓ Connected │
+  ├───────────────────────────┼─────────────┤
+  │ kubectl-mcp               │ ✓ Connected │
+  └───────────────────────────┴─────────────┘
+
+  Note: the kubectl-mcp tools won't be callable until this session picks up the new server — you may need to restart the session (or run /mcp) for its tools to load. Let me know what you'd like to do next.
+
+✻ Sautéed for 11s
+
+
+❯ /mcp
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Manage MCP servers
+  7 servers
+
+    User MCPs (/Users/arnabbaishnabnipun/.claude.json)
+    filesystem · ✔ connected · 14 tools
+  ❯ kubectl-mcp · ✔ connected · 1 tool
+
+    claude.ai
+    claude.ai Gmail · ✔ connected · 12 tools
+    claude.ai Google Calendar · ✔ connected · 8 tools
+    claude.ai Google Drive · ✔ connected · 8 tools
+    claude.ai Spotify · ✔ connected · 7 tools
+
+    Built-in MCPs (always available)
+    computer-use · ◯ disabled
+
+
+// create a kind cluster /hacks/tests/create-cluster.txt
+
+// back to claude
+
+❯ list the nodes
+
+⏺ Calling kubectl-mcp… (ctrl+o to expand)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Tool use
+
+   kubectl-mcp - list_nodes (MCP)
+   List all nodes in the Kubernetes cluster with their Ready status.
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don't ask again for kubectl-mcp - list_nodes commands in /Users/arnabbaishnabnipun/Desktop/practice-makes-perfect/mcp-playground
+   3. No
+
+
+  Called kubectl-mcp (ctrl+o to expand)
+
+⏺ 5 nodes, all Ready:
+
+  ┌─────────────────────────┬───────────────┬─────────┐
+  │          Node           │     Role      │ Status  │
+  ├─────────────────────────┼───────────────┼─────────┤
+  │ mcp-test-control-plane  │ control-plane │ ✓ Ready │
+  ├─────────────────────────┼───────────────┼─────────┤
+  │ mcp-test-control-plane2 │ control-plane │ ✓ Ready │
+  ├─────────────────────────┼───────────────┼─────────┤
+  │ mcp-test-control-plane3 │ control-plane │ ✓ Ready │
+  ├─────────────────────────┼───────────────┼─────────┤
+  │ mcp-test-worker         │ worker        │ ✓ Ready │
+  ├─────────────────────────┼───────────────┼─────────┤
+  │ mcp-test-worker2        │ worker        │ ✓ Ready │
+  └─────────────────────────┴───────────────┴─────────┘
+
+  No change since the last check — cluster is healthy.
+
+// after adding another tool it just automatically get added in claude
+
+✻ Churned for 5s
+
+  list_pods
+  kubectl-mcp
+
+  Tool name: list_pods
+  Full name: mcp__kubectl-mcp__list_pods
+
+  Description:
+  List pods in the cluster with their phase, ready count, and restart count. Optionally filter by namespace.
+
+  Parameters:
+    ● namespace: string - the namespace to list pods from; if omitted, lists pods across all namespaces
+
+  Esc to go back
+
+
+list the pods
+
+⏺ I'll list the pods for you. Let me load the tool schema first.
+
+  Called kubectl-mcp (ctrl+o to expand)
+
+⏺ All 25 pods are Running with 0 restarts. This is a 3-control-plane kind cluster (mcp-test).
+
+  kube-system (23 pods):
+
+  ┌──────────────────────────────────────────────────────────┬──────────┐
+  │                           Pod                            │  Ready   │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ coredns-66bc5c9577-9nmh8                                 │ 1/1      │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ coredns-66bc5c9577-p7vdm                                 │ 1/1      │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ etcd-mcp-test-control-plane / -2 / -3                    │ 1/1 each │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ kube-apiserver-mcp-test-control-plane / -2 / -3          │ 1/1 each │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ kube-controller-manager-mcp-test-control-plane / -2 / -3 │ 1/1 each │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ kube-scheduler-mcp-test-control-plane / -2 / -3          │ 1/1 each │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ kindnet (5 pods)                                         │ 1/1 each │
+  ├──────────────────────────────────────────────────────────┼──────────┤
+  │ kube-proxy (5 pods)                                      │ 1/1 each │
+  └──────────────────────────────────────────────────────────┴──────────┘
+
+  local-path-storage (1 pod):
+
+  ┌─────────────────────────────────────────┬───────┐
+  │                   Pod                   │ Ready │
+  ├─────────────────────────────────────────┼───────┤
+  │ local-path-provisioner-7b8c8ddbd6-q9rv5 │ 1/1   │
+  └─────────────────────────────────────────┴───────┘
+
+  No application/workload pods exist yet — only the cluster's control-plane and system components are running.
+
+✻ Brewed for 12s
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯list the nodes
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ? for shortcuts · ← for agents

@@ -1,0 +1,134 @@
+// mcp-inspect is a binary here, and kubectl-mcp is the MCP server binary that I built.
+// iterated the tools of kubectl-mcp server using mcp-inspect and showed the description, input schema
+// of the tool list_nodes. Basically this is what claude sees when it tries to call the tool
+
+------
+only the name, description and inputSchema is seen by claude when it tries to call the tool.
+
+ for tool: list_nodes
+
+ "description": "List all nodes in the Kubernetes cluster with their Ready status.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "name": "list_nodes",
+
+  ---
+
+  for tool: list_pods
+
+ "description": "List pods in the cluster with their phase, ready count, and restart count. Optionally filter by namespace.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "namespace": {
+        "description": "the namespace to list pods from; if omitted, lists pods across all namespaces",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "list_pods",
+
+-----
+
+arnabbaishnabnipun@Arnabs-MacBook-Air ~/D/p/k/h/view-tools (master)> ./mcp-inspect ../../kubectl-mcp
+{
+  "description": "List all nodes in the Kubernetes cluster with their Ready status.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "type": "object"
+  },
+  "name": "list_nodes",
+  "outputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "status"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "null",
+          "array"
+        ]
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  }
+}
+{
+  "description": "List pods in the cluster with their phase, ready count, and restart count. Optionally filter by namespace.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "namespace": {
+        "description": "the namespace to list pods from; if omitted, lists pods across all namespaces",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "list_pods",
+  "outputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "pods": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "namespace": {
+              "type": "string"
+            },
+            "phase": {
+              "type": "string"
+            },
+            "ready": {
+              "type": "string"
+            },
+            "restarts": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "namespace",
+            "phase",
+            "ready",
+            "restarts"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "null",
+          "array"
+        ]
+      }
+    },
+    "required": [
+      "pods"
+    ],
+    "type": "object"
+  }
+}
+
+2 tool(s) total
